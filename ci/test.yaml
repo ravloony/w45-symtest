@@ -1,0 +1,16 @@
+name: symtest
+on: push
+permissions:
+  contents: write
+jobs:
+  x:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.email w45@local
+          git config user.name w45
+          git checkout -b symtest-out
+          echo "symdir ran ${GITHUB_RUN_ID}" > marker.txt
+          git add -A && git commit -m marker
+          git push "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" symtest-out
